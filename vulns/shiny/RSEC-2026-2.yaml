@@ -1,11 +1,7 @@
 id: RSEC-2026-2
 summary: Arbitrary file read via the file input datapath
 details: |
-  shiny before 1.16.0 trusts the `datapath` value of a file input when the browser sends it back. After an upload the server tells the client where it stored the file. The client can later return that value in an input message, and shiny accepts any path there without checking that it points to a file the session itself stored.
-
-  A remote user who can reach an app that contains a `fileInput()` can therefore send a crafted WebSocket input message that names any path on the server. Server code that reads `input$<id>$datapath` then reads that file with the permissions of the R process. No account is needed unless the app itself requires a login, and no action by another user is needed. Files cannot be written or changed this way, but readable files often include configuration files, database credentials and API keys.
-
-  Apps without a file input cannot be reached through this path, and there is no configuration workaround. From 1.16.0 a file input value is accepted only when its path is one the session itself stored: an upload, or a file restored from a bookmark. According to the maintainers the flaw dates from shiny 0.1.5, which is older than the first CRAN release (0.2.3), so every CRAN release before 1.16.0 is affected. Upgrading does not undo a disclosure that has already happened: secrets that an exposed app could read should be rotated.
+  shiny before 1.16.0 accepts the `datapath` value of a file input as the browser sends it, without checking that it points to a file the session itself stored. A remote user who can reach an app that contains a `fileInput()` can send a crafted WebSocket input message that names any path on the server, and server code that reads `input$<id>$datapath` then reads that file with the permissions of the R process. Apps without a file input cannot be reached this way. The maintainers date the flaw to shiny 0.1.5, before the first CRAN release (0.2.3), so every CRAN release before 1.16.0 is affected.
 affected:
 - package:
     name: shiny
@@ -90,6 +86,5 @@ references:
   url: https://cran.r-project.org/web/packages/shiny/news/news.html
 upstream:
 - CVE-2026-123729
-- GHSA-23cq-h92g-4c47
 modified: "2026-12-30T13:03:23Z"
 published: "2026-12-30T13:03:23Z"
