@@ -1,0 +1,90 @@
+id: RSEC-2026-2
+summary: Arbitrary file read via the file input datapath
+details: |
+  shiny before 1.16.0 accepts the `datapath` value of a file input as the browser sends it, without checking that it points to a file the session itself stored. A remote user who can reach an app that contains a `fileInput()` can send a crafted WebSocket input message that names any path on the server, and server code that reads `input$<id>$datapath` then reads that file with the permissions of the R process. Apps without a file input cannot be reached this way. The maintainers date the flaw to shiny 0.1.5, before the first CRAN release (0.2.3), so every CRAN release before 1.16.0 is affected.
+affected:
+- package:
+    name: shiny
+    ecosystem: CRAN
+  ranges:
+  - type: ECOSYSTEM
+    events:
+    - introduced: "0.2.3"
+    - fixed: "1.16.0"
+  versions:
+  - "0.2.3"
+  - "0.2.4"
+  - "0.3.0"
+  - "0.4.0"
+  - "0.5.0"
+  - "0.6.0"
+  - "0.7.0"
+  - "0.8.0"
+  - "0.9.0"
+  - "0.9.1"
+  - "0.10.0"
+  - "0.10.1"
+  - "0.10.2"
+  - "0.10.2.1"
+  - "0.10.2.2"
+  - "0.11"
+  - "0.11.1"
+  - "0.12.0"
+  - "0.12.1"
+  - "0.12.2"
+  - "0.13.0"
+  - "0.13.1"
+  - "0.13.2"
+  - "0.14"
+  - "0.14.1"
+  - "0.14.2"
+  - "1.0.0"
+  - "1.0.1"
+  - "1.0.2"
+  - "1.0.3"
+  - "1.0.4"
+  - "1.0.5"
+  - "1.1.0"
+  - "1.2.0"
+  - "1.3.0"
+  - "1.3.1"
+  - "1.3.2"
+  - "1.4.0"
+  - "1.4.0.1"
+  - "1.4.0.2"
+  - "1.5.0"
+  - "1.6.0"
+  - "1.7.0"
+  - "1.7.1"
+  - "1.7.2"
+  - "1.7.3"
+  - "1.7.4"
+  - "1.7.4.1"
+  - "1.7.5"
+  - "1.7.5.1"
+  - "1.8.0"
+  - "1.8.1"
+  - "1.8.1.1"
+  - "1.9.0"
+  - "1.9.1"
+  - "1.10.0"
+  - "1.11.0"
+  - "1.11.1"
+  - "1.12.0"
+  - "1.12.1"
+  - "1.13.0"
+  - "1.14.0"
+  - "1.15.0"
+references:
+- type: WEB
+  url: https://github.com/rstudio/shiny/security/advisories/GHSA-23cq-h92g-4c47
+- type: WEB
+  url: https://docs.posit.co/announcements/posts/PSA-2026-0009.html
+- type: WEB
+  url: https://nvd.nist.gov/vuln/detail/CVE-2026-123729
+- type: WEB
+  url: https://cran.r-project.org/web/packages/shiny/news/news.html
+upstream:
+- CVE-2026-123729
+modified: "2026-12-30T13:03:23Z"
+published: "2026-12-30T13:03:23Z"
