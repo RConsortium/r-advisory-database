@@ -1,0 +1,95 @@
+id: RSEC-2026-3
+summary: Cross-site WebSocket hijacking
+details: |
+  shiny before 1.16.0 does not check the `Origin` header when a browser opens the WebSocket connection that carries an app session. A page on another website can therefore make a visitor's browser open a connection to a shiny app that the browser can reach. Unless the `shiny.sharedSecret` option is set, shiny accepts that connection, and every accepted connection gets a new session without needing a session cookie.
+
+  The other site does not take over a session the visitor already has. Its new session is, however, made with the visitor's network access and with any cookies the browser attaches to the handshake, and the other site can use it like any client: it can set the app's inputs and receive its outputs. This matters most for apps that are reachable only from the visitor's network or that identify users from cookies.
+
+  shiny 1.16.0 compares the `Origin` header of each WebSocket handshake with the host that received the request and answers HTTP 403 when they differ. An app behind a reverse proxy that changes the `Host` header needs one of two things after the upgrade: the proxy passes the original host on (in `Host` or `X-Forwarded-Host`), or the environment variable `SHINY_WEBSOCKET_ALLOWED_ORIGINS` names the app's public origin. According to the maintainers, apps hosted on Posit Connect, Posit Connect Cloud and Posit Workbench are not affected. Where upgrading is not possible yet, a proxy that rejects foreign `Origin` headers on the WebSocket path is a workaround.
+affected:
+- package:
+    name: shiny
+    ecosystem: CRAN
+  ranges:
+  - type: ECOSYSTEM
+    events:
+    - introduced: "0.2.3"
+    - fixed: "1.16.0"
+  versions:
+  - "0.2.3"
+  - "0.2.4"
+  - "0.3.0"
+  - "0.4.0"
+  - "0.5.0"
+  - "0.6.0"
+  - "0.7.0"
+  - "0.8.0"
+  - "0.9.0"
+  - "0.9.1"
+  - "0.10.0"
+  - "0.10.1"
+  - "0.10.2"
+  - "0.10.2.1"
+  - "0.10.2.2"
+  - "0.11"
+  - "0.11.1"
+  - "0.12.0"
+  - "0.12.1"
+  - "0.12.2"
+  - "0.13.0"
+  - "0.13.1"
+  - "0.13.2"
+  - "0.14"
+  - "0.14.1"
+  - "0.14.2"
+  - "1.0.0"
+  - "1.0.1"
+  - "1.0.2"
+  - "1.0.3"
+  - "1.0.4"
+  - "1.0.5"
+  - "1.1.0"
+  - "1.2.0"
+  - "1.3.0"
+  - "1.3.1"
+  - "1.3.2"
+  - "1.4.0"
+  - "1.4.0.1"
+  - "1.4.0.2"
+  - "1.5.0"
+  - "1.6.0"
+  - "1.7.0"
+  - "1.7.1"
+  - "1.7.2"
+  - "1.7.3"
+  - "1.7.4"
+  - "1.7.4.1"
+  - "1.7.5"
+  - "1.7.5.1"
+  - "1.8.0"
+  - "1.8.1"
+  - "1.8.1.1"
+  - "1.9.0"
+  - "1.9.1"
+  - "1.10.0"
+  - "1.11.0"
+  - "1.11.1"
+  - "1.12.0"
+  - "1.12.1"
+  - "1.13.0"
+  - "1.14.0"
+  - "1.15.0"
+references:
+- type: WEB
+  url: https://github.com/rstudio/shiny/security/advisories/GHSA-5w32-96cq-2256
+- type: WEB
+  url: https://docs.posit.co/announcements/posts/PSA-2026-0005.html
+- type: WEB
+  url: https://nvd.nist.gov/vuln/detail/CVE-2026-123725
+- type: WEB
+  url: https://cran.r-project.org/web/packages/shiny/news/news.html
+upstream:
+- CVE-2026-123725
+- GHSA-5w32-96cq-2256
+modified: "2026-12-30T13:03:23Z"
+published: "2026-12-30T13:03:23Z"
